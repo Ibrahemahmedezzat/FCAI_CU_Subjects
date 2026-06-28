@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 1 — Full Exam Question Bank | IT221</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+:root {
+  --bg: #f8faff;
+  --white: #ffffff;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+  --blue: #2563eb;
+  --blue-l: #dbeafe;
+  --purple: #7c3aed;
+  --purple-l: #ede9fe;
+  --green: #059669;
+  --green-l: #d1fae5;
+  --orange: #d97706;
+  --orange-l: #fef3c7;
+  --red: #dc2626;
+  --red-l: #fee2e2;
+  --pink: #db2777;
+  --pink-l: #fce7f3;
+  --cyan: #0891b2;
+  --cyan-l: #cffafe;
+  --sans: 'Poppins', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:var(--sans); font-size:14px; line-height:1.7; }
+
+/* TOP BAR */
+.topbar {
+  background: linear-gradient(135deg,#1e3a8a,#4338ca,#6d28d9);
+  padding:20px 40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:200;
+  box-shadow:0 4px 20px rgba(37,99,235,0.35);
+}
+.tb-left h1 { font-size:17px; font-weight:800; color:white; }
+.tb-left p { font-size:11px; color:rgba(255,255,255,0.7); margin-top:2px; }
+.tb-stats { display:flex; gap:24px; }
+.tb-stat { text-align:center; }
+.tb-num { font-size:20px; font-weight:900; color:#93c5fd; }
+.tb-label { font-size:10px; color:rgba(255,255,255,0.6); }
+
+/* SOURCE LEGEND */
+.legend {
+  background:white;
+  border-bottom:2px solid var(--border);
+  padding:16px 40px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.legend-title { font-size:12px; font-weight:700; color:var(--muted); margin-right:8px; }
+.src-badge {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+  transition:all 0.2s;
+  border:2px solid transparent;
+}
+.src-badge:hover { transform:translateY(-1px); box-shadow:0 4px 12px rgba(0,0,0,0.15); }
+.sb-assign { background:#ede9fe; color:#4c1d95; border-color:#a78bfa; }
+.sb-q1     { background:#dbeafe; color:#1e3a8a; border-color:#60a5fa; }
+.sb-mid19  { background:#d1fae5; color:#064e3b; border-color:#34d399; }
+.sb-mid25  { background:#fef3c7; color:#78350f; border-color:#fbbf24; }
+.sb-f21    { background:#fee2e2; color:#7f1d1d; border-color:#f87171; }
+.sb-f25a   { background:#fce7f3; color:#831843; border-color:#f472b6; }
+.sb-sheet  { background:#cffafe; color:#164e63; border-color:#22d3ee; }
+
+/* FILTER BAR */
+.filterbar {
+  background:white;
+  border-bottom:1px solid var(--border);
+  padding:12px 40px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.filter-label { font-size:11px; font-weight:700; color:var(--muted); }
+.fbtn {
+  padding:6px 14px;
+  border-radius:20px;
+  border:2px solid var(--border);
+  background:white;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:var(--sans);
+  transition:all 0.2s;
+  color:var(--muted);
+}
+.fbtn:hover, .fbtn.active { background:var(--blue); border-color:var(--blue); color:white; }
+.fbtn.f-easy.active { background:#059669; border-color:#059669; }
+.fbtn.f-med.active { background:#d97706; border-color:#d97706; }
+.fbtn.f-hard.active { background:#dc2626; border-color:#dc2626; }
+
+/* SCORE BAR */
+.scorebar {
+  background:linear-gradient(135deg,#0f172a,#1e1b4b);
+  padding:16px 40px;
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+.sb-score-label { font-size:12px; color:#94a3b8; font-weight:600; }
+.sb-score-num { font-size:24px; font-weight:900; color:#60a5fa; }
+.sb-track { flex:1; height:8px; background:rgba(255,255,255,0.1); border-radius:4px; overflow:hidden; }
+.sb-fill { height:100%; background:linear-gradient(90deg,#3b82f6,#8b5cf6); border-radius:4px; transition:width 0.5s; width:0%; }
+.sb-reset {
+  padding:8px 18px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.15);
+  background:rgba(255,255,255,0.05);
+  color:#94a3b8;
+  font-size:11px;
+  cursor:pointer;
+  font-family:var(--sans);
+  transition:all 0.2s;
+}
+.sb-reset:hover { background:rgba(255,255,255,0.1); color:white; }
+
+/* CONTENT */
+.container { padding:32px 40px; max-width:1100px; }
+
+/* SECTION HEADER */
+.sec-head {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:40px 0 20px;
+  padding-bottom:12px;
+  border-bottom:3px solid;
+}
+.sec-head h2 { font-size:18px; font-weight:800; }
+.sec-count {
+  margin-left:auto;
+  font-size:12px;
+  font-weight:700;
+  padding:4px 12px;
+  border-radius:20px;
+}
+
+/* QUESTION CARD */
+.qcard {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:24px;
+  margin-bottom:18px;
+  transition:all 0.2s;
+  position:relative;
+}
+.qcard:hover { box-shadow:0 6px 24px rgba(0,0,0,0.08); }
+.qcard.hidden { display:none; }
+
+.qcard-top {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  margin-bottom:16px;
+  flex-wrap:wrap;
+}
+.qcard-num {
+  width:36px; height:36px;
+  border-radius:9px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  font-weight:900;
+  flex-shrink:0;
+  color:white;
+}
+.qcard-badges { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.badge {
+  padding:3px 10px;
+  border-radius:12px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:0.3px;
+}
+.b-easy { background:#d1fae5; color:#064e3b; }
+.b-med  { background:#fef3c7; color:#78350f; }
+.b-hard { background:#fee2e2; color:#7f1d1d; }
+.b-mcq  { background:#dbeafe; color:#1e3a8a; }
+.b-tf   { background:#ede9fe; color:#4c1d95; }
+.b-fill { background:#cffafe; color:#164e63; }
+.b-essay{ background:#fce7f3; color:#831843; }
+.b-diag { background:#fef3c7; color:#78350f; }
+.b-calc { background:#ede9fe; color:#4c1d95; }
+
+/* SOURCE TAG */
+.src-tag {
+  margin-left:auto;
+  padding:4px 12px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:0.5px;
+  flex-shrink:0;
+}
+
+/* QUESTION TEXT */
+.q-text {
+  font-size:14px;
+  font-weight:500;
+  color:var(--text);
+  margin-bottom:14px;
+  line-height:1.8;
+}
+.q-text strong { color:#1e3a8a; }
+
+/* DIAGRAM BOX */
+.q-diag {
+  background:#0f172a;
+  border-radius:10px;
+  padding:18px 20px;
+  margin-bottom:14px;
+  font-family:var(--mono);
+  font-size:11.5px;
+  line-height:1.9;
+  overflow-x:auto;
+  color:#94a3b8;
+}
+
+/* SVG DIAGRAM CONTAINER */
+.q-svg {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+  margin-bottom:14px;
+  text-align:center;
+  overflow-x:auto;
+}
+
+/* FORMULA BOX */
+.q-formula {
+  background:#eff6ff;
+  border:1px solid #bfdbfe;
+  border-radius:8px;
+  padding:10px 14px;
+  margin-bottom:12px;
+  font-family:var(--mono);
+  font-size:12px;
+  color:#1e3a8a;
+}
+
+/* MCQ OPTIONS */
+.q-opts { display:flex; flex-direction:column; gap:8px; }
+.q-opt {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:11px 14px;
+  border-radius:9px;
+  border:1.5px solid var(--border);
+  cursor:pointer;
+  font-size:13px;
+  color:var(--muted);
+  transition:all 0.15s;
+  background:var(--bg);
+}
+.q-opt:hover { border-color:var(--blue); color:var(--text); background:#eff6ff; }
+.q-opt.o-correct { background:#f0fdf4; border-color:#22c55e; color:#14532d; }
+.q-opt.o-wrong   { background:#fef2f2; border-color:#f87171; color:#7f1d1d; }
+.q-opt.o-reveal  { background:#f0fdf4; border-color:rgba(34,197,94,0.4); color:#14532d; }
+.opt-ltr {
+  width:24px; height:24px;
+  border-radius:6px;
+  background:white;
+  border:1.5px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:11px;
+  font-weight:800;
+  flex-shrink:0;
+  color:var(--muted);
+}
+
+/* T/F OPTIONS */
+.tf-opts { display:flex; gap:10px; }
+.tf-opt {
+  flex:1;
+  padding:12px;
+  border-radius:9px;
+  border:2px solid var(--border);
+  cursor:pointer;
+  font-size:13px;
+  font-weight:700;
+  text-align:center;
+  transition:all 0.2s;
+  background:var(--bg);
+  color:var(--muted);
+}
+.tf-opt:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+.tf-t:hover, .tf-t.selected-ok  { background:#d1fae5; border-color:#22c55e; color:#064e3b; }
+.tf-f:hover, .tf-f.selected-ok  { background:#fee2e2; border-color:#f87171; color:#7f1d1d; }
+.tf-t.selected-bad, .tf-f.selected-bad { background:#fef3c7; border-color:#f59e0b; color:#78350f; }
+
+/* FILL BLANK */
+.fill-input {
+  width:100%;
+  padding:12px 16px;
+  border-radius:9px;
+  border:2px solid var(--border);
+  font-size:13px;
+  font-family:var(--sans);
+  outline:none;
+  transition:border-color 0.2s;
+  background:var(--bg);
+}
+.fill-input:focus { border-color:var(--blue); background:white; }
+.fill-input.f-correct { border-color:#22c55e; background:#f0fdf4; color:#14532d; }
+.fill-input.f-wrong { border-color:#f87171; background:#fef2f2; color:#7f1d1d; }
+.fill-btn {
+  margin-top:8px;
+  padding:8px 20px;
+  border-radius:8px;
+  border:none;
+  background:var(--blue);
+  color:white;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:var(--sans);
+  transition:all 0.2s;
+}
+.fill-btn:hover { background:var(--blue-dark,#1d4ed8); }
+
+/* ESSAY */
+.essay-box {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:14px 16px;
+  margin-top:10px;
+}
+.essay-title {
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--purple);
+  margin-bottom:8px;
+}
+.essay-points { list-style:none; }
+.essay-points li {
+  font-size:12px;
+  color:var(--muted);
+  padding:4px 0;
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+}
+.essay-points li::before { content:'→'; color:var(--purple); font-weight:700; flex-shrink:0; }
+
+/* ANSWER FEEDBACK */
+.q-fb {
+  margin-top:12px;
+  padding:12px 16px;
+  border-radius:8px;
+  font-size:12.5px;
+  display:none;
+  line-height:1.6;
+}
+.q-fb.show { display:block; }
+.fb-ok  { background:#f0fdf4; border:1px solid #86efac; color:#14532d; }
+.fb-bad { background:#fef2f2; border:1px solid #fca5a5; color:#7f1d1d; }
+
+/* SHOW ANSWER BUTTON */
+.show-ans-btn {
+  margin-top:10px;
+  padding:7px 16px;
+  border-radius:7px;
+  border:1.5px solid var(--border);
+  background:white;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:var(--sans);
+  transition:all 0.2s;
+}
+.show-ans-btn:hover { border-color:var(--purple); color:var(--purple); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width:6px; height:6px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:3px; }
+
+/* RESPONSIVE */
+@media (max-width:768px) {
+  .topbar, .filterbar, .legend, .scorebar, .container { padding-left:16px; padding-right:16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="tb-left">
+    <h1>📚 Chapter 1 — Complete Exam Question Bank</h1>
+    <p>IT221 Computer Network Technology · Cairo University · All sources collected</p>
+  </div>
+  <div class="tb-stats">
+    <div class="tb-stat"><div class="tb-num" id="total-count">50</div><div class="tb-label">Total Questions</div></div>
+    <div class="tb-stat"><div class="tb-num" id="answered-count">0</div><div class="tb-label">Answered</div></div>
+    <div class="tb-stat"><div class="tb-num" id="correct-count">0</div><div class="tb-label">Correct</div></div>
+  </div>
+</div>
+
+<!-- SOURCE LEGEND -->
+<div class="legend">
+  <span class="legend-title">📌 SOURCE KEY:</span>
+  <span class="src-badge sb-assign">📝 Assignment 1</span>
+  <span class="src-badge sb-q1">🧪 Quiz 1</span>
+  <span class="src-badge sb-mid19">📋 Midterm 2019</span>
+  <span class="src-badge sb-mid25">📋 Midterm 2025</span>
+  <span class="src-badge sb-f21">🏆 Final 2021</span>
+  <span class="src-badge sb-f25a">🏆 Final 2025-A</span>
+  <span class="src-badge sb-sheet">📄 Sheet 1</span>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filterbar">
+  <span class="filter-label">🔽 FILTER:</span>
+  <button class="fbtn active" onclick="filterAll()">All Questions</button>
+  <button class="fbtn f-easy" onclick="filterBy('easy')">🟢 Easy</button>
+  <button class="fbtn f-med" onclick="filterBy('med')">🟡 Medium</button>
+  <button class="fbtn f-hard" onclick="filterBy('hard')">🔴 Hard</button>
+  <button class="fbtn" onclick="filterBy('mcq')">MCQ</button>
+  <button class="fbtn" onclick="filterBy('tf')">True/False</button>
+  <button class="fbtn" onclick="filterBy('calc')">Calculation</button>
+  <button class="fbtn" onclick="filterBy('diag')">With Diagram</button>
+  <button class="fbtn" onclick="filterBy('essay')">Essay/Open</button>
+</div>
+
+<!-- SCORE BAR -->
+<div class="scorebar">
+  <div><div class="sb-score-label">Score</div><div class="sb-score-num" id="sc-num">0 / 0</div></div>
+  <div class="sb-track"><div class="sb-fill" id="sc-fill"></div></div>
+  <button class="sb-reset" onclick="resetAll()">↺ Reset All</button>
+</div>
+
+<div class="container">
+
+<!-- ======================================= -->
+<!--  SECTION A: ASSIGNMENT 1               -->
+<!-- ======================================= -->
+<div class="sec-head" style="border-color:#7c3aed; color:#7c3aed;">
+  <span style="font-size:22px">📝</span>
+  <h2>Assignment 1 Questions</h2>
+  <span class="sec-count" style="background:#ede9fe; color:#4c1d95;">13 Questions</span>
+</div>
+
+<!-- A1 -->
+<div class="qcard" data-diff="easy" data-type="mcq" data-ans="D">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#7c3aed,#4338ca)">A1</div>
+    <div class="qcard-badges">
+      <span class="badge b-easy">Easy</span>
+      <span class="badge b-mcq">MCQ</span>
+    </div>
+    <span class="src-tag sb-assign">📝 Assignment 1</span>
+  </div>
+  <div class="q-text">A/An __________ protocol provides a logical communication between processes running on different hosts.</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>API</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>Application-layer</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>Network-layer</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>Transport-layer</div>
+  </div>
+  <div class="q-fb fb-ok">✅ Transport-layer protocol provides logical (process-to-process) communication between hosts. TCP and UDP are examples.</div>
+  <div class="q-fb fb-bad">❌ Answer: D — Transport-layer. The transport layer (Layer 4) is responsible for process-to-process delivery, not the network layer (which handles host-to-host).</div>
+</div>
+
+<!-- A2 -->
+<div class="qcard" data-diff="easy" data-type="tf" data-ans="F">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#7c3aed,#4338ca)">A2</div>
+    <div class="qcard-badges">
+      <span class="badge b-easy">Easy</span>
+      <span class="badge b-tf">True/False</span>
+    </div>
+    <span class="src-tag sb-assign">📝 Assignment 1</span>
+  </div>
+  <div class="q-text">In the peer-to-peer model, clients must send their requests to the origin server, and the origin server responds to those requests.</div>
+  <div class="tf-opts">
+    <div class="tf-opt tf-t" onclick="pickTF(this,'T')">✅ True</div>
+    <div class="tf-opt tf-f" onclick="pickTF(this,'F')">❌ False</div>
+  </div>
+  <div class="q-fb fb-ok">✅ FALSE — Correct! In P2P, peers communicate directly with each other. There is NO central "origin server" — each peer can act as both client and server.</div>
+  <div class="q-fb fb-bad">❌ FALSE. In P2P architecture, peers communicate directly. The description given is for Client-Server model, NOT P2P.</div>
+</div>
+
+<!-- A3 -->
+<div class="qcard" data-diff="easy" data-type="mcq" data-ans="D">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#7c3aed,#4338ca)">A3</div>
+    <div class="qcard-badges">
+      <span class="badge b-easy">Easy</span>
+      <span class="badge b-mcq">MCQ</span>
+    </div>
+    <span class="src-tag sb-assign">📝 Assignment 1</span>
+  </div>
+  <div class="q-text">The time required to push all of the packet's bits into the link is the __________ delay.</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>Propagation</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>Processing</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>Queuing</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>Transmission</div>
+  </div>
+  <div class="q-fb fb-ok">✅ Transmission delay (d_trans = L/R). This is the time to "push" or "load" all bits of the packet onto the link.</div>
+  <div class="q-fb fb-bad">❌ Answer: D — Transmission delay. Formula: d_trans = L/R. Don't confuse with propagation delay (d_prop = d/s) which is the travel time.</div>
+</div>
+
+<!-- A4 -->
+<div class="qcard" data-diff="easy" data-type="mcq" data-ans="D">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#7c3aed,#4338ca)">A4</div>
+    <div class="qcard-badges">
+      <span class="badge b-easy">Easy</span>
+      <span class="badge b-mcq">MCQ</span>
+    </div>
+    <span class="src-tag sb-assign">📝 Assignment 1</span>
+  </div>
+  <div class="q-text">__________ are the networks that physically connect end systems to the first router on a path from the end system to any other distant end system.</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>Core Networks</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>End-to-End Networks</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>Physical Networks</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>Access Networks</div>
+  </div>
+  <div class="q-fb fb-ok">✅ Access Networks! They connect end systems (hosts) to the first router (edge router). Examples: DSL, Cable, WiFi, cellular.</div>
+  <div class="q-fb fb-bad">❌ Answer: D — Access Networks. These physically connect end systems to their first (edge) router. Examples: DSL, HFC cable, WiFi.</div>
+</div>
+
+<!-- A5 -->
+<div class="qcard" data-diff="med" data-type="mcq" data-ans="B">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#7c3aed,#4338ca)">A5</div>
+    <div class="qcard-badges">
+      <span class="badge b-med">Medium</span>
+      <span class="badge b-mcq">MCQ</span>
+    </div>
+    <span class="src-tag sb-assign">📝 Assignment 1</span>
+  </div>
+  <div class="q-text">The time required to transfer a bit from the beginning of the link to the next node is the __________ delay.</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>Transmission</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>Propagation</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>Queuing</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>Processing</div>
+  </div>
+  <div class="q-fb fb-ok">✅ Propagation delay (d_prop = d/s). This is the time for a bit to physically travel from one end of the link to the other.</div>
+  <div class="q-fb fb-bad">❌ Answer: B — Propagation delay. Formula: d_prop = d/s where d = distance (meters) and s = propagation speed (~2×10⁸ m/s).</div>
+</div>
+
+<!-- A6 CALCULATION -->
+<div class="qcard" data-diff="med" data-type="calc" data-ans="B">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#7c3aed,#4338ca)">A6</div>
+    <div class="qcard-badges">
+      <span class="badge b-med">Medium</span>
+      <span class="badge b-calc">Calculation</span>
+    </div>
+    <span class="src-tag sb-assign">📝 Assignment 1</span>
+  </div>
+  <div class="q-text">If RTT = 3 seconds, LAN delay = 0 seconds, Object size = 8000 bits, Average request rate = 10 requests/sec, and Data rate of access = 100,000 bps, what is the total average response time?</div>
+  <div class="q-formula">Traffic intensity = (La)/R = (8000 × 10) / 100,000 = 0.8
+Queueing delay ≈ (La/R) / (1 - La/R) × (L/R) = 0.8/(0.2) × 0.08 = 0.32s
+Total = Internet delay + access delay ≈ 3 + 0.32 ≈ 3.4s</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>0.08 Seconds</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>3.4 Seconds</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>0.4 Seconds</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>3 Seconds</div>
+  </div>
+  <div class="q-fb fb-ok">✅ 3.4 seconds. Traffic intensity = 80/100,000 × 10 = 0.8. Access delay ≈ 0.4s. Total ≈ 3 (Internet RTT) + 0.4 ≈ 3.4s.</div>
+  <div class="q-fb fb-bad">❌ Answer: B — 3.4s. d_trans = 8000/100,000 = 0.08s. La/R = 0.8. Queueing ≈ 0.8/(0.2) × 0.08 = 0.32s. Total ≈ RTT + access delay ≈ 3.4s.</div>
+</div>
+
+<!-- A7 -->
+<div class="qcard" data-diff="easy" data-type="mcq" data-ans="C">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#7c3aed,#4338ca)">A7</div>
+    <div class="qcard-badges">
+      <span class="badge b-easy">Easy</span>
+      <span class="badge b-mcq">MCQ</span>
+    </div>
+    <span class="src-tag sb-assign">📝 Assignment 1</span>
+  </div>
+  <div class="q-text">__________ is the process of adding headers to packets.</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>Fragmentation</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>Congestion</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>Encapsulation</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>Stacking</div>
+  </div>
+  <div class="q-fb fb-ok">✅ Encapsulation! Each layer wraps the data from the upper layer by adding its own header (and sometimes trailer). Going up = de-encapsulation.</div>
+  <div class="q-fb fb-bad">❌ Answer: C — Encapsulation. Adding headers as data moves DOWN through the protocol stack is called encapsulation.</div>
+</div>
+
+<!-- A8 -->
+<div class="qcard" data-diff="easy" data-type="tf" data-ans="T">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#7c3aed,#4338ca)">A8</div>
+    <div class="qcard-badges">
+      <span class="badge b-easy">Easy</span>
+      <span class="badge b-tf">True/False</span>
+    </div>
+    <span class="src-tag sb-assign">📝 Assignment 1</span>
+  </div>
+  <div class="q-text">Web caching improves website performance by reducing the number of requests made to the origin server for resources that haven't changed.</div>
+  <div class="tf-opts">
+    <div class="tf-opt tf-t" onclick="pickTF(this,'T')">✅ True</div>
+    <div class="tf-opt tf-f" onclick="pickTF(this,'F')">❌ False</div>
+  </div>
+  <div class="q-fb fb-ok">✅ TRUE! Web proxy caches store copies of recently requested objects. If another client requests the same object, the cache serves it directly without contacting the origin server — reducing load and delay.</div>
+  <div class="q-fb fb-bad">❌ TRUE. Web caches (proxy servers) store recently accessed content. Subsequent requests for the same content are served locally, reducing origin server requests AND network delay.</div>
+</div>
+
+<!-- A9 -->
+<div class="qcard" data-diff="med" data-type="mcq" data-ans="B">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#7c3aed,#4338ca)">A9</div>
+    <div class="qcard-badges">
+      <span class="badge b-med">Medium</span>
+      <span class="badge b-mcq">MCQ</span>
+    </div>
+    <span class="src-tag sb-assign">📝 Assignment 1</span>
+  </div>
+  <div class="q-text">In which one of the following switching, there will not be any dedicated connection between two hosts?</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>Circuit Switching</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>Packet Switching</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>Both Circuit and Packet Switching</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>None</div>
+  </div>
+  <div class="q-fb fb-ok">✅ Packet Switching! No dedicated connection — resources are shared and allocated on-demand (statistical multiplexing). Circuit switching DOES have a dedicated reserved connection.</div>
+  <div class="q-fb fb-bad">❌ Answer: B — Packet Switching. In packet switching, there is NO dedicated connection. Resources are shared. Circuit switching = dedicated connection reserved for the duration of the call.</div>
+</div>
+
+<!-- A10 -->
+<div class="qcard" data-diff="easy" data-type="mcq" data-ans="B">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#7c3aed,#4338ca)">A10</div>
+    <div class="qcard-badges">
+      <span class="badge b-easy">Easy</span>
+      <span class="badge b-mcq">MCQ</span>
+    </div>
+    <span class="src-tag sb-assign">📝 Assignment 1</span>
+  </div>
+  <div class="q-text">DSL over telephone line technology is used for:</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>Institutional Access</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>Home Access</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>Wide-area Wireless Access</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>Enterprise Access</div>
+  </div>
+  <div class="q-fb fb-ok">✅ Home Access! DSL uses the existing telephone copper wire to the home. It's a residential (home) access technology.</div>
+  <div class="q-fb fb-bad">❌ Answer: B — Home Access. DSL uses telephone lines and is a home/residential access technology.</div>
+</div>
+
+<!-- A11 — DIAGRAM QUESTION -->
+<div class="qcard" data-diff="hard" data-type="diag" data-ans="C">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#7c3aed,#4338ca)">A11</div>
+    <div class="qcard-badges">
+      <span class="badge b-hard">Hard</span>
+      <span class="badge b-diag">Diagram</span>
+      <span class="badge b-calc">Calculation</span>
+    </div>
+    <span class="src-tag sb-assign">📝 Assignment 1</span>
+  </div>
+  <div class="q-text">Consider two hosts, A and B, connected by a single link of rate R bps. Hosts are separated by m meters, propagation speed = s m/sec. Host A sends packet of L bits. Let dtrans = L/R and dprop = m/s.<br><br><strong>Suppose dprop &lt; dtrans. At time t = dtrans, where is the FIRST bit of the packet?</strong></div>
+  <div class="q-diag"><span style="color:#67e8f9">  Timeline at t = d_trans (last bit just left A):</span>
+
+  Host A ────────────────────────────── Host B
+    │◄────────────── m meters ──────────────►│
+    
+  First bit left at t=0 and has been traveling for d_trans seconds.
+  Distance traveled by first bit = s × d_trans
+  
+  <span style="color:#fbbf24">  Given: d_prop &lt; d_trans</span>
+  <span style="color:#fbbf24">  → m/s &lt; L/R</span>
+  <span style="color:#fbbf24">  → m &lt; s × d_trans</span>
+  <span style="color:#6ee7b7">  → First bit traveled s×d_trans &gt; m = total link length</span>
+  <span style="color:#6ee7b7">  → First bit is already AT or PAST Host B ✓</span></div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>The first bit is just leaving Host A</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>The first bit is still at Host A</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>The first bit has reached Host B</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>The first bit is still on the link</div>
+  </div>
+  <div class="q-fb fb-ok">✅ At t=d_trans, first bit has traveled s×d_trans meters. Since d_prop &lt; d_trans → m/s &lt; L/R → m &lt; s×d_trans → first bit has already reached or passed Host B!</div>
+  <div class="q-fb fb-bad">❌ Answer: C. Since d_prop &lt; d_trans, when the LAST bit is just leaving A (at t=d_trans), the FIRST bit has already had d_trans seconds to travel — more than enough to cross the link (since m &lt; s×d_trans).</div>
+</div>
+
+<!-- A12 -->
+<div class="qcard" data-diff="med" data-type="mcq" data-ans="B">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#7c3aed,#4338ca)">A12</div>
+    <div class="qcard-badges">
+      <span class="badge b-med">Medium</span>
+      <span class="badge b-mcq">MCQ</span>
+    </div>
+    <span class="src-tag sb-assign">📝 Assignment 1</span>
+  </div>
+  <div class="q-text">Consider an application that has bursts of data at different times. Would a packet-switched network or a circuit-switched network be more appropriate for this application?</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>Circuit Switching</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>Packet Switching</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>Both are equally appropriate</div>
+  </div>
+  <div class="q-fb fb-ok">✅ Packet Switching! Bursty traffic = idle periods between bursts. Packet switching uses resources only when sending — no wasted reserved bandwidth during idle periods. Much more efficient!</div>
+  <div class="q-fb fb-bad">❌ Answer: B — Packet Switching. Circuit switching reserves bandwidth for the full duration. For bursty traffic, most of that reserved bandwidth is wasted during idle periods.</div>
+</div>
+
+<!-- A13 -->
+<div class="qcard" data-diff="easy" data-type="mcq" data-ans="C">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#7c3aed,#4338ca)">A13</div>
+    <div class="qcard-badges">
+      <span class="badge b-easy">Easy</span>
+      <span class="badge b-mcq">MCQ</span>
+    </div>
+    <span class="src-tag sb-assign">📝 Assignment 1</span>
+  </div>
+  <div class="q-text">If I am sending an email to a receiver, which Transport Layer protocol should be used?</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>ARP</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>ICMP</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>TCP</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>UDP</div>
+  </div>
+  <div class="q-fb fb-ok">✅ TCP! Email (SMTP) requires reliable, in-order delivery — TCP guarantees this. UDP is connectionless and unreliable — not suitable for email.</div>
+  <div class="q-fb fb-bad">❌ Answer: C — TCP. Email must be delivered reliably and in order. TCP provides reliable transport. ARP and ICMP are NOT transport layer protocols.</div>
+</div>
+
+<!-- ======================================= -->
+<!--  SECTION B: SHEET 1                     -->
+<!-- ======================================= -->
+<div class="sec-head" style="border-color:#0891b2; color:#0891b2;">
+  <span style="font-size:22px">📄</span>
+  <h2>Sheet 1 — Introduction</h2>
+  <span class="sec-count" style="background:#cffafe; color:#164e63;">5 Key Questions</span>
+</div>
+
+<!-- S1 -->
+<div class="qcard" data-diff="med" data-type="essay">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#0891b2,#2563eb)">S1</div>
+    <div class="qcard-badges">
+      <span class="badge b-med">Medium</span>
+      <span class="badge b-essay">Essay</span>
+    </div>
+    <span class="src-tag sb-sheet">📄 Sheet 1</span>
+  </div>
+  <div class="q-text">Compare Access Network and Network Core. Include at least: function, who uses it, examples, and whether resources are shared or dedicated.</div>
+  <div class="essay-box">
+    <div class="essay-title">📌 Answer Points</div>
+    <ul class="essay-points">
+      <li>Access Network: connects end systems to edge router. Examples: DSL, cable HFC, WiFi, 4G/5G</li>
+      <li>Network Core: mesh of interconnected routers. Forwards packets hop-by-hop. Uses packet switching</li>
+      <li>Access = connects home/enterprise to Internet. Core = routes between ISPs globally</li>
+      <li>DSL = dedicated line. Cable = shared coax. Core links = high-capacity shared links</li>
+      <li>Access: last-mile problem. Core: uses routing protocols (OSPF, BGP) for path selection</li>
+    </ul>
+  </div>
+</div>
+
+<!-- S2 — DIAGRAM QUESTION WITH SVG -->
+<div class="qcard" data-diff="hard" data-type="diag">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#0891b2,#2563eb)">S2</div>
+    <div class="qcard-badges">
+      <span class="badge b-hard">Hard</span>
+      <span class="badge b-diag">Diagram</span>
+      <span class="badge b-calc">Calculation</span>
+    </div>
+    <span class="src-tag sb-sheet">📄 Sheet 1</span>
+  </div>
+  <div class="q-text">Consider the circuit-switched network in the Figure. There are 4 circuits on each link. Label the four switches A, B, C, D going clockwise (A=top-left, B=top-right, C=bottom-right, D=bottom-left).</div>
+  <div class="q-svg">
+    <svg width="380" height="260" viewBox="0 0 380 260" font-family="Poppins,sans-serif">
+      <!-- Switches -->
+      <rect x="60" y="30" width="70" height="40" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+      <text x="95" y="55" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">Switch A</text>
+      <rect x="250" y="30" width="70" height="40" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+      <text x="285" y="55" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">Switch B</text>
+      <rect x="250" y="190" width="70" height="40" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+      <text x="285" y="215" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">Switch C</text>
+      <rect x="60" y="190" width="70" height="40" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+      <text x="95" y="215" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">Switch D</text>
+      <!-- Links with 4 circuits each -->
+      <line x1="130" y1="50" x2="250" y2="50" stroke="#2563eb" stroke-width="3"/>
+      <line x1="130" y1="56" x2="250" y2="56" stroke="#2563eb" stroke-width="3"/>
+      <line x1="285" y1="70" x2="285" y2="190" stroke="#2563eb" stroke-width="3"/>
+      <line x1="291" y1="70" x2="291" y2="190" stroke="#2563eb" stroke-width="3"/>
+      <line x1="130" y1="210" x2="250" y2="210" stroke="#2563eb" stroke-width="3"/>
+      <line x1="130" y1="216" x2="250" y2="216" stroke="#2563eb" stroke-width="3"/>
+      <line x1="95" y1="70" x2="95" y2="190" stroke="#2563eb" stroke-width="3"/>
+      <line x1="101" y1="70" x2="101" y2="190" stroke="#2563eb" stroke-width="3"/>
+      <!-- Labels -->
+      <text x="190" y="45" text-anchor="middle" font-size="10" fill="#64748b">4 circuits</text>
+      <text x="300" y="130" text-anchor="start" font-size="10" fill="#64748b">4 circuits</text>
+      <text x="190" y="205" text-anchor="middle" font-size="10" fill="#64748b">4 circuits</text>
+      <text x="30" y="130" text-anchor="start" font-size="10" fill="#64748b">4 circuits</text>
+      <!-- Hosts -->
+      <circle cx="40" cy="20" r="10" fill="#fbbf24"/>
+      <text x="40" y="25" text-anchor="middle" font-size="9" fill="white">PC</text>
+      <circle cx="340" cy="20" r="10" fill="#fbbf24"/>
+      <text x="340" y="25" text-anchor="middle" font-size="9" fill="white">PC</text>
+      <circle cx="340" cy="240" r="10" fill="#fbbf24"/>
+      <text x="340" y="245" text-anchor="middle" font-size="9" fill="white">PC</text>
+      <circle cx="40" cy="240" r="10" fill="#fbbf24"/>
+      <text x="40" y="245" text-anchor="middle" font-size="9" fill="white">PC</text>
+    </svg>
+  </div>
+  <div class="essay-box">
+    <div class="essay-title">📌 Questions & Answers</div>
+    <ul class="essay-points">
+      <li><strong>(a) Max simultaneous connections in network?</strong> Each connection uses 2 links minimum. Total circuits = 4 links × 4 circuits = 16. Max connections = 16/2 = <strong>8</strong></li>
+      <li><strong>(b) All connections between A and C?</strong> A→C routes: A-B-C (2 links) or A-D-C (2 links). Each link = 4 circuits. Max = min(4,4) = 4 per path. Using both paths: up to <strong>8</strong>, but limited by each link's 4 circuits. Answer: <strong>8</strong></li>
+      <li><strong>(c) 4 connections A-C AND 4 connections B-D simultaneously?</strong> A-C via A-B-C uses A-B and B-C links (4 circuits each → fits 4 calls). B-D via B-C-D uses B-C and C-D links. B-C link is shared → overloaded! Cannot accommodate all 8 calls. Answer: <strong>No</strong></li>
+    </ul>
+  </div>
+</div>
+
+<!-- S3 -->
+<div class="qcard" data-diff="med" data-type="essay">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#0891b2,#2563eb)">S3</div>
+    <div class="qcard-badges">
+      <span class="badge b-med">Medium</span>
+      <span class="badge b-essay">Essay</span>
+    </div>
+    <span class="src-tag sb-sheet">📄 Sheet 1</span>
+  </div>
+  <div class="q-text">Dial-up modem over telephone line, DSL, Cable (HFC), 100 Mbps switched Ethernet, WiFi (802.11), 3G and 4G are all access technologies. Classify each as: Home Access, Enterprise Access, or Wide-area Wireless Access.</div>
+  <div class="essay-box">
+    <div class="essay-title">📌 Classification Answer</div>
+    <ul class="essay-points">
+      <li><strong>Home Access:</strong> Dial-up modem, DSL over telephone line, Cable (HFC)</li>
+      <li><strong>Enterprise Access:</strong> 100 Mbps switched Ethernet (wired LAN in offices)</li>
+      <li><strong>Wide-area Wireless:</strong> WiFi 802.11 (campus/home wireless), 3G, 4G cellular</li>
+      <li>Note: WiFi can be both Home and Enterprise depending on context</li>
+    </ul>
+  </div>
+</div>
+
+<!-- S4 HFC SHARED -->
+<div class="qcard" data-diff="med" data-type="essay">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#0891b2,#2563eb)">S4</div>
+    <div class="qcard-badges">
+      <span class="badge b-med">Medium</span>
+      <span class="badge b-essay">Essay</span>
+    </div>
+    <span class="src-tag sb-sheet">📄 Sheet 1</span>
+  </div>
+  <div class="q-text">Is HFC transmission rate dedicated or shared among users? Are collisions possible in a downstream HFC channel? Why or why not?</div>
+  <div class="essay-box">
+    <div class="essay-title">📌 Answer</div>
+    <ul class="essay-points">
+      <li>HFC transmission rate is <strong>shared</strong> among users on the same cable segment</li>
+      <li>Downstream (headend → homes): The headend sends one broadcast stream. Each home receives it and selects its own data using FDM. <strong>No collisions</strong> downstream — only one sender (headend)</li>
+      <li>Upstream (homes → headend): Multiple homes share the same upstream channel. Collisions ARE possible here — requires TDMA or other access control</li>
+    </ul>
+  </div>
+</div>
+
+<!-- S5 STEADY RATE APP -->
+<div class="qcard" data-diff="hard" data-type="essay">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#0891b2,#2563eb)">S5</div>
+    <div class="qcard-badges">
+      <span class="badge b-hard">Hard</span>
+      <span class="badge b-essay">Essay</span>
+    </div>
+    <span class="src-tag sb-sheet">📄 Sheet 1</span>
+  </div>
+  <div class="q-text">Consider an application that transmits data at a STEADY rate (generates N-bit unit of data every k time units). It runs for a long time. (a) Would packet or circuit switching be more appropriate? (b) If packet-switched and sum of rates &lt; link capacities, is congestion control needed?</div>
+  <div class="essay-box">
+    <div class="essay-title">📌 Answer</div>
+    <ul class="essay-points">
+      <li>(a) <strong>Circuit Switching</strong> is more appropriate for steady-rate long-duration apps. Since rate is constant and known, reserving a dedicated circuit wastes no bandwidth. Packet switching overhead (headers, queueing) adds unnecessary cost.</li>
+      <li>(b) If total rates &lt; link capacities → traffic intensity &lt; 1 → <strong>NO congestion control needed</strong>. The network can always handle the traffic without queues building up.</li>
+      <li>Key insight: steady rate → predictable → circuit switching advantage. Bursty rate → unpredictable → packet switching advantage.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ======================================= -->
+<!--  SECTION C: MIDTERM 2025               -->
+<!-- ======================================= -->
+<div class="sec-head" style="border-color:#d97706; color:#d97706;">
+  <span style="font-size:22px">📋</span>
+  <h2>Midterm 2025 — November 17, 2025</h2>
+  <span class="sec-count" style="background:#fef3c7; color:#78350f;">15 Questions</span>
+</div>
+
+<!-- M25-TF1 -->
+<div class="qcard" data-diff="easy" data-type="tf" data-ans="F">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#d97706,#f59e0b)">M1</div>
+    <div class="qcard-badges"><span class="badge b-easy">Easy</span><span class="badge b-tf">True/False</span></div>
+    <span class="src-tag sb-mid25">📋 Midterm 2025</span>
+  </div>
+  <div class="q-text">Servers often in data centers are considered Network Edge devices.</div>
+  <div class="tf-opts">
+    <div class="tf-opt tf-t" onclick="pickTF(this,'T')">✅ True</div>
+    <div class="tf-opt tf-f" onclick="pickTF(this,'F')">❌ False</div>
+  </div>
+  <div class="q-fb fb-ok">✅ TRUE — Correct! Servers in data centers ARE edge devices (they are hosts/end systems). The "edge" includes all end systems running applications, including servers in data centers.</div>
+  <div class="q-fb fb-bad">❌ TRUE. Servers in data centers are indeed end systems / Network Edge devices. They run applications and are at the "edge" of the Internet (opposite end from the core).</div>
+</div>
+
+<!-- M25-TF2 -->
+<div class="qcard" data-diff="easy" data-type="tf" data-ans="F">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#d97706,#f59e0b)">M2</div>
+    <div class="qcard-badges"><span class="badge b-easy">Easy</span><span class="badge b-tf">True/False</span></div>
+    <span class="src-tag sb-mid25">📋 Midterm 2025</span>
+  </div>
+  <div class="q-text">Bluetooth is a wired transmission medium.</div>
+  <div class="tf-opts">
+    <div class="tf-opt tf-t" onclick="pickTF(this,'T')">✅ True</div>
+    <div class="tf-opt tf-f" onclick="pickTF(this,'F')">❌ False</div>
+  </div>
+  <div class="q-fb fb-ok">✅ FALSE — Correct! Bluetooth is a SHORT-RANGE WIRELESS technology. It is unguided (wireless), NOT wired.</div>
+  <div class="q-fb fb-bad">❌ FALSE. Bluetooth is wireless (unguided medium using radio waves). It's used for short-range communication between devices.</div>
+</div>
+
+<!-- M25-TF3 -->
+<div class="qcard" data-diff="easy" data-type="tf" data-ans="T">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#d97706,#f59e0b)">M3</div>
+    <div class="qcard-badges"><span class="badge b-easy">Easy</span><span class="badge b-tf">True/False</span></div>
+    <span class="src-tag sb-mid25">📋 Midterm 2025</span>
+  </div>
+  <div class="q-text">Forwarding is the local action of moving packets from a router's input link to the appropriate output link.</div>
+  <div class="tf-opts">
+    <div class="tf-opt tf-t" onclick="pickTF(this,'T')">✅ True</div>
+    <div class="tf-opt tf-f" onclick="pickTF(this,'F')">❌ False</div>
+  </div>
+  <div class="q-fb fb-ok">✅ TRUE! Forwarding = local action at a single router (use forwarding table to move packet from input to output port). Routing = global action (algorithm determines paths across network).</div>
+  <div class="q-fb fb-bad">❌ TRUE. Forwarding is indeed a local per-router action. It consults the forwarding table and directs the packet to the correct output link.</div>
+</div>
+
+<!-- M25-TF4 -->
+<div class="qcard" data-diff="easy" data-type="tf" data-ans="T">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#d97706,#f59e0b)">M4</div>
+    <div class="qcard-badges"><span class="badge b-easy">Easy</span><span class="badge b-tf">True/False</span></div>
+    <span class="src-tag sb-mid25">📋 Midterm 2025</span>
+  </div>
+  <div class="q-text">Packet queuing can lead to delays in packet transmission.</div>
+  <div class="tf-opts">
+    <div class="tf-opt tf-t" onclick="pickTF(this,'T')">✅ True</div>
+    <div class="tf-opt tf-f" onclick="pickTF(this,'F')">❌ False</div>
+  </div>
+  <div class="q-fb fb-ok">✅ TRUE! Queueing delay is one of the four components of nodal delay: d_nodal = d_proc + d_queue + d_trans + d_prop. When packets wait in buffer = queueing delay.</div>
+  <div class="q-fb fb-bad">❌ TRUE. Queueing delay occurs when packets must wait in output buffer because the link is busy. It's one of the 4 sources of delay.</div>
+</div>
+
+<!-- M25-TF5 -->
+<div class="qcard" data-diff="easy" data-type="tf" data-ans="T">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#d97706,#f59e0b)">M5</div>
+    <div class="qcard-badges"><span class="badge b-easy">Easy</span><span class="badge b-tf">True/False</span></div>
+    <span class="src-tag sb-mid25">📋 Midterm 2025</span>
+  </div>
+  <div class="q-text">In store-and-forward switching, a router buffers the entire packet before forwarding it.</div>
+  <div class="tf-opts">
+    <div class="tf-opt tf-t" onclick="pickTF(this,'T')">✅ True</div>
+    <div class="tf-opt tf-f" onclick="pickTF(this,'F')">❌ False</div>
+  </div>
+  <div class="q-fb fb-ok">✅ TRUE! Store-and-forward = entire packet must ARRIVE at router completely before it can be forwarded. This is the fundamental operating principle of packet-switched routers.</div>
+  <div class="q-fb fb-bad">❌ TRUE. Store-and-forward transmission is exactly this: buffer entire packet first, then forward. Results in d_e2e = N × (L/R) for N links.</div>
+</div>
+
+<!-- M25-MCQ1 -->
+<div class="qcard" data-diff="med" data-type="mcq" data-ans="B">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#d97706,#f59e0b)">M6</div>
+    <div class="qcard-badges"><span class="badge b-med">Medium</span><span class="badge b-mcq">MCQ</span></div>
+    <span class="src-tag sb-mid25">📋 Midterm 2025</span>
+  </div>
+  <div class="q-text">What happens to packets in a queue when the arrival rate of packets exceeds the transmission rate of the output link for some period?</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>They are deleted immediately</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>They are stored temporarily in the queue, waiting to be transmitted</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>They are encrypted for secure transmission</div>
+  </div>
+  <div class="q-fb fb-ok">✅ Stored in queue temporarily. When arrival rate &gt; service rate for a period, packets queue up. If the queue becomes FULL, then newly arriving packets ARE dropped (packet loss).</div>
+  <div class="q-fb fb-bad">❌ Answer: B. Packets wait in queue. Only if the queue is already FULL are packets dropped (loss). Encryption has nothing to do with congestion.</div>
+</div>
+
+<!-- M25-MCQ2 -->
+<div class="qcard" data-diff="med" data-type="mcq" data-ans="C">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#d97706,#f59e0b)">M7</div>
+    <div class="qcard-badges"><span class="badge b-med">Medium</span><span class="badge b-mcq">MCQ</span></div>
+    <span class="src-tag sb-mid25">📋 Midterm 2025</span>
+  </div>
+  <div class="q-text">What are the two main categories of throughput?</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>Local and long distance</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>High and low</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>Instantaneous and average</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>Theoretical and practical</div>
+  </div>
+  <div class="q-fb fb-ok">✅ Instantaneous (rate at a specific instant) and Average (rate over a longer time period). The bottleneck link determines the average end-to-end throughput.</div>
+  <div class="q-fb fb-bad">❌ Answer: C — Instantaneous and Average. Instantaneous = rate at given point in time. Average = rate over longer period. Both were tested in Final 2025-A Q25 & Q26!</div>
+</div>
+
+<!-- M25-FILL -->
+<div class="qcard" data-diff="med" data-type="fill">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#d97706,#f59e0b)">M8</div>
+    <div class="qcard-badges"><span class="badge b-med">Medium</span><span class="badge b-fill">Fill Blanks</span></div>
+    <span class="src-tag sb-mid25">📋 Midterm 2025</span>
+  </div>
+  <div class="q-text">Complete the following (Midterm 2025 Q3 — fill from word bank):</div>
+  <div class="essay-box">
+    <div class="essay-title">📌 Complete Fill-in Answers</div>
+    <ul class="essay-points">
+      <li>8. End systems (hosts) are also known as → <strong>hosts</strong></li>
+      <li>9. The _________ link constrains overall throughput → <strong>bottleneck</strong></li>
+      <li>10. Adding a lower layer header to higher layer data = <strong>encapsulation</strong></li>
+      <li>11. A Transport-layer packet is called a → <strong>segment</strong></li>
+      <li>12. A _________ layer packet is called a datagram → <strong>Network</strong></li>
+      <li>13. A Link-layer packet is called a → <strong>frame</strong></li>
+      <li>3. _________ primary role = collect data from multiple app processes → <strong>Multiplexing</strong></li>
+      <li>4. Mechanism used within transport layer to detect errors → <strong>Internet checksum</strong></li>
+    </ul>
+  </div>
+</div>
+
+<!-- M25-CALC -->
+<div class="qcard" data-diff="hard" data-type="calc">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#d97706,#f59e0b)">M9</div>
+    <div class="qcard-badges"><span class="badge b-hard">Hard</span><span class="badge b-calc">Calculation</span><span class="badge b-diag">Diagram</span></div>
+    <span class="src-tag sb-mid25">📋 Midterm 2025</span>
+  </div>
+  <div class="q-text">A client downloads 100 objects (1 HTML + 99 embedded), each 100 bits. RTT = 100 ms, transmission rate = 10 Mbps.<br><strong>(1)</strong> Total time for Non-Persistent HTTP?<br><strong>(2)</strong> Total time for Persistent HTTP?<br><strong>(3)</strong> Compare and explain why one is faster.</div>
+  <div class="q-formula">d_trans = L/R = 100 bits / 10,000,000 bps = 0.00001s = 0.01ms (negligible)
+RTT = 100ms
+
+Non-Persistent: Each object needs 2 RTTs + d_trans
+  Per object = 2×100ms + 0.01ms ≈ 200ms
+  100 objects = 100 × 200ms = 20,000ms = 20 seconds
+
+Persistent: 1 RTT to setup, then 1 RTT per object
+  = 1 RTT + 100 × (1 RTT + d_trans)
+  = 100ms + 100 × 100.01ms ≈ 10,101ms ≈ 10.1 seconds</div>
+  <div class="essay-box">
+    <div class="essay-title">📌 Comparison</div>
+    <ul class="essay-points">
+      <li>Non-Persistent: 20 seconds (new TCP connection per object = 2 RTTs each)</li>
+      <li>Persistent: ≈10.1 seconds (one TCP connection, 1 RTT per object after setup)</li>
+      <li>Persistent is ~2× faster — saves one RTT per object (no TCP handshake overhead)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ======================================= -->
+<!--  SECTION D: MIDTERM 2019               -->
+<!-- ======================================= -->
+<div class="sec-head" style="border-color:#059669; color:#059669;">
+  <span style="font-size:22px">📋</span>
+  <h2>Midterm 2019 — March 24, 2019</h2>
+  <span class="sec-count" style="background:#d1fae5; color:#064e3b;">4 Questions</span>
+</div>
+
+<!-- MID19-TF -->
+<div class="qcard" data-diff="med" data-type="tf" data-ans="F">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#059669,#0891b2)">T1</div>
+    <div class="qcard-badges"><span class="badge b-med">Medium</span><span class="badge b-tf">True/False</span></div>
+    <span class="src-tag sb-mid19">📋 Midterm 2019</span>
+  </div>
+  <div class="q-text">The Transport layer is responsible for routing while Network layer is responsible for end-to-end delivery. <em>[Correct the false statement]</em></div>
+  <div class="tf-opts">
+    <div class="tf-opt tf-t" onclick="pickTF(this,'T')">✅ True</div>
+    <div class="tf-opt tf-f" onclick="pickTF(this,'F')">❌ False</div>
+  </div>
+  <div class="q-fb fb-ok">✅ FALSE — Correct! The statement is REVERSED. Correct: Transport layer = end-to-end (process-to-process) delivery. Network layer = routing (host-to-host via routers).</div>
+  <div class="q-fb fb-bad">❌ FALSE. The statement has the layers reversed! Correct: Transport layer handles process-to-process delivery. Network layer handles routing and host-to-host forwarding.</div>
+</div>
+
+<!-- MID19-DIAG CALCULATION -->
+<div class="qcard" data-diff="hard" data-type="diag">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#059669,#0891b2)">T2</div>
+    <div class="qcard-badges"><span class="badge b-hard">Hard</span><span class="badge b-diag">Diagram</span><span class="badge b-calc">Calculation</span></div>
+    <span class="src-tag sb-mid19">📋 Midterm 2019</span>
+  </div>
+  <div class="q-text">Find the end-to-end delay for a single packet between source and destination assuming zero propagation delay. Packet length = 8 Mb. Data rates: R = 2 Mbps, R1 = 900 Kbps.</div>
+  <div class="q-svg">
+    <svg width="500" height="100" viewBox="0 0 500 100" font-family="Poppins,sans-serif">
+      <!-- Source -->
+      <rect x="10" y="30" width="60" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+      <text x="40" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Source</text>
+      <!-- Router 1 -->
+      <circle cx="190" cy="50" r="22" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+      <text x="190" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#064e3b">R1</text>
+      <!-- Router 2 -->
+      <circle cx="310" cy="50" r="22" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+      <text x="310" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#064e3b">R2</text>
+      <!-- Dest -->
+      <rect x="430" y="30" width="60" height="40" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+      <text x="460" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#831843">Dest</text>
+      <!-- Links -->
+      <line x1="70" y1="50" x2="168" y2="50" stroke="#2563eb" stroke-width="2.5"/>
+      <line x1="212" y1="50" x2="288" y2="50" stroke="#f59e0b" stroke-width="2.5"/>
+      <line x1="332" y1="50" x2="430" y2="50" stroke="#2563eb" stroke-width="2.5"/>
+      <!-- Labels -->
+      <text x="119" y="42" text-anchor="middle" font-size="10" fill="#1e3a8a" font-weight="700">R=2 Mbps</text>
+      <text x="250" y="42" text-anchor="middle" font-size="10" fill="#d97706" font-weight="700">R1=900 Kbps</text>
+      <text x="381" y="42" text-anchor="middle" font-size="10" fill="#1e3a8a" font-weight="700">R=2 Mbps</text>
+    </svg>
+  </div>
+  <div class="essay-box">
+    <div class="essay-title">📌 Solution (Store-and-Forward, 3 links)</div>
+    <ul class="essay-points">
+      <li>Link 1 (R=2 Mbps): d_trans1 = 8×10⁶ / 2×10⁶ = <strong>4 seconds</strong></li>
+      <li>Link 2 (R1=900 Kbps): d_trans2 = 8×10⁶ / 900×10³ = 8,000,000/900,000 ≈ <strong>8.89 seconds</strong></li>
+      <li>Link 3 (R=2 Mbps): d_trans3 = 8×10⁶ / 2×10⁶ = <strong>4 seconds</strong></li>
+      <li>Total e2e delay = 4 + 8.89 + 4 = <strong>≈ 16.89 seconds</strong></li>
+      <li>Bottleneck = Link 2 (R1 = 900 Kbps, slowest!)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- MID19-WIRESHARK -->
+<div class="qcard" data-diff="hard" data-type="diag">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#059669,#0891b2)">T3</div>
+    <div class="qcard-badges"><span class="badge b-hard">Hard</span><span class="badge b-diag">Diagram</span><span class="badge b-essay">Analysis</span></div>
+    <span class="src-tag sb-mid19">📋 Midterm 2019</span>
+  </div>
+  <div class="q-text">In the Wireshark capture below, identify the following: <strong>1. Physical Layer, 2. Datalink Layer, 3. Network Layer, 4. Transport Layer, 5. Application Layer, 6. Port numbers, 7. IP address, 8. HTTP header, 9. Message body, 10. URL path</strong></div>
+  <div class="q-diag"><span style="color:#fbbf24">Frame 657 16.922383  192.168.1.15  159.8.231.130  HTTP   GET /assets/reyada/banner.jpg HTTP/1.1</span>
+
+<span style="color:#6ee7b7">► Frame 657: 438 bytes on wire (3504 bits), captured on interface 0</span>      ← <span style="color:#f472b6">1. PHYSICAL LAYER</span>
+<span style="color:#6ee7b7">► Ethernet II, Src: IntelCor_5a:56:a4, Dst: 3comLtd_15:c3:70</span>              ← <span style="color:#f472b6">2. DATALINK LAYER</span>
+<span style="color:#6ee7b7">► Internet Protocol Version 4, Src: 192.168.1.15, Dst: 159.8.231.130</span>       ← <span style="color:#f472b6">3. NETWORK (IP: 7)</span>
+<span style="color:#6ee7b7">► Transmission Control Protocol, Src Port: 50149, Dst Port: 80</span>              ← <span style="color:#f472b6">4. TRANSPORT (Port: 6)</span>
+<span style="color:#6ee7b7">▼ Hypertext Transfer Protocol</span>                                                  ← <span style="color:#f472b6">5. APPLICATION LAYER</span>
+<span style="color:#93c5fd">    GET /assets/reyada/banner.jpg HTTP/1.1\r\n</span>                                ← <span style="color:#f472b6">8. HTTP HEADER + 10. URL</span>
+<span style="color:#94a3b8">    Host: assets2.reyada.com\r\n</span>
+<span style="color:#94a3b8">    Connection: keep-alive\r\n</span>
+<span style="color:#94a3b8">    [Full request URI: http://assets2.reyada.com/assets/banner.jpg]</span>          ← <span style="color:#f472b6">9. MESSAGE BODY</span></div>
+  <div class="essay-box">
+    <div class="essay-title">📌 Identification Answers</div>
+    <ul class="essay-points">
+      <li>1. Physical: Frame info (bytes on wire, interface) — bits transmission</li>
+      <li>2. Datalink: Ethernet II with MAC addresses</li>
+      <li>3. Network: Internet Protocol Version 4 section</li>
+      <li>4. Transport: TCP section</li>
+      <li>5. Application: HTTP section (GET request)</li>
+      <li>6. Port numbers: Src=50149 (ephemeral), Dst=80 (HTTP)</li>
+      <li>7. IP address: Src=192.168.1.15 (client), Dst=159.8.231.130 (server)</li>
+      <li>8. HTTP header: "GET /assets/reyada/banner.jpg HTTP/1.1" + Host, Connection fields</li>
+      <li>9. Message body: The actual image data (not shown in header capture)</li>
+      <li>10. URL path: /assets/reyada/reyada-gallery-banner.jpg</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ======================================= -->
+<!--  SECTION E: FINAL 2021                 -->
+<!-- ======================================= -->
+<div class="sec-head" style="border-color:#dc2626; color:#dc2626;">
+  <span style="font-size:22px">🏆</span>
+  <h2>Final Exam 2021 — Ch.1 Relevant Questions</h2>
+  <span class="sec-count" style="background:#fee2e2; color:#7f1d1d;">8 Questions</span>
+</div>
+
+<!-- F21-1 -->
+<div class="qcard" data-diff="easy" data-type="mcq" data-ans="B">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#dc2626,#db2777)">F1</div>
+    <div class="qcard-badges"><span class="badge b-easy">Easy</span><span class="badge b-mcq">MCQ</span></div>
+    <span class="src-tag sb-f21">🏆 Final 2021</span>
+  </div>
+  <div class="q-text">Programs running within the host communicate using …………</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>Socket</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>Inter-process communication</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>Protocol</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>Port number</div>
+  </div>
+  <div class="q-fb fb-ok">✅ Inter-process communication (IPC)! Programs (processes) on the SAME host use IPC. Programs on DIFFERENT hosts use network sockets and protocols.</div>
+  <div class="q-fb fb-bad">❌ Answer: B. Programs within the SAME host = inter-process communication (IPC). Between DIFFERENT hosts = sockets + protocols.</div>
+</div>
+
+<!-- F21-2 -->
+<div class="qcard" data-diff="easy" data-type="mcq" data-ans="A">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#dc2626,#db2777)">F2</div>
+    <div class="qcard-badges"><span class="badge b-easy">Easy</span><span class="badge b-mcq">MCQ</span></div>
+    <span class="src-tag sb-f21">🏆 Final 2021</span>
+  </div>
+  <div class="q-text">In ………… hosts break application-layer messages into packets.</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>Packet Switch</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>Circuit Switch</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>Protocol</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>Internet</div>
+  </div>
+  <div class="q-fb fb-ok">✅ Packet Switch! In packet-switched networks, hosts break application messages into packets. Each packet is forwarded independently from source to destination.</div>
+  <div class="q-fb fb-bad">❌ Answer: A — Packet Switch. In packet switching, application messages are broken into packets at the source host and forwarded hop-by-hop.</div>
+</div>
+
+<!-- F21-3 -->
+<div class="qcard" data-diff="med" data-type="mcq" data-ans="B">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#dc2626,#db2777)">F3</div>
+    <div class="qcard-badges"><span class="badge b-med">Medium</span><span class="badge b-mcq">MCQ</span></div>
+    <span class="src-tag sb-f21">🏆 Final 2021</span>
+  </div>
+  <div class="q-text">…………… is used to decrease the total delay for the network.</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>Cookie's</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>Proxy Server</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>DNS</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>DHCP Server</div>
+  </div>
+  <div class="q-fb fb-ok">✅ Proxy Server (Web Cache)! By storing copies of recently requested web objects, a proxy server responds locally without going to the origin server — reducing access delay and network load.</div>
+  <div class="q-fb fb-bad">❌ Answer: B — Proxy Server. A web cache/proxy serves cached content locally, reducing delays. Cookies track state. DNS resolves names. DHCP assigns IPs.</div>
+</div>
+
+<!-- F21-4 -->
+<div class="qcard" data-diff="easy" data-type="mcq" data-ans="A">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#dc2626,#db2777)">F4</div>
+    <div class="qcard-badges"><span class="badge b-easy">Easy</span><span class="badge b-mcq">MCQ</span></div>
+    <span class="src-tag sb-f21">🏆 Final 2021</span>
+  </div>
+  <div class="q-text">…………… is used to send bursting data through the network.</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>Packet switch</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>Circuit switch</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>Physical switch</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>Data switch</div>
+  </div>
+  <div class="q-fb fb-ok">✅ Packet Switch! Bursty data = on-demand resource usage = packet switching. Statistical multiplexing handles bursts efficiently. Circuit switching wastes reserved capacity during idle periods.</div>
+  <div class="q-fb fb-bad">❌ Answer: A. Packet switching is ideal for bursty data because it shares resources dynamically. This is why the Internet uses packet switching.</div>
+</div>
+
+<!-- ======================================= -->
+<!--  SECTION F: FINAL 2025-A               -->
+<!-- ======================================= -->
+<div class="sec-head" style="border-color:#db2777; color:#db2777;">
+  <span style="font-size:22px">🏆</span>
+  <h2>Final Exam 2025 — Model A (George Ezat)</h2>
+  <span class="sec-count" style="background:#fce7f3; color:#831843;">10 Questions</span>
+</div>
+
+<!-- F25-1 -->
+<div class="qcard" data-diff="easy" data-type="mcq" data-ans="C">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#db2777,#7c3aed)">P1</div>
+    <div class="qcard-badges"><span class="badge b-easy">Easy</span><span class="badge b-mcq">MCQ</span></div>
+    <span class="src-tag sb-f25a">🏆 Final 2025-A Q3</span>
+  </div>
+  <div class="q-text">What is a protocol?</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>A programming interface that allows applications to connect to the Internet</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>A type of malware that infects computers</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>A set of rules that govern the format, order, and actions taken on messages sent and received between network entities</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>A method of encrypting data transmitted over a network</div>
+  </div>
+  <div class="q-fb fb-ok">✅ The classic definition! Protocol = format + order of messages + actions taken upon receipt/transmission. This is the Kurose & Ross definition — memorize it word for word!</div>
+  <div class="q-fb fb-bad">❌ Answer: C. Protocol defines: (1) format of messages, (2) order of messages, (3) actions taken when messages are sent/received. This is the textbook definition.</div>
+</div>
+
+<!-- F25-2 -->
+<div class="qcard" data-diff="easy" data-type="mcq" data-ans="A">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#db2777,#7c3aed)">P2</div>
+    <div class="qcard-badges"><span class="badge b-easy">Easy</span><span class="badge b-mcq">MCQ</span></div>
+    <span class="src-tag sb-f25a">🏆 Final 2025-A Q4</span>
+  </div>
+  <div class="q-text">What is the primary advantage of packet switching over circuit switching?</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>Packet switching allows more users to use the network (statistical multiplexing)</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>Packet switching guarantees dedicated resources for each connection</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>Packet switching offers better performance for real-time applications like voice</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>Packet switching is simpler to implement</div>
+  </div>
+  <div class="q-fb fb-ok">✅ Statistical multiplexing! More users can share the network because resources are allocated on demand. Classic example: 35 users sharing a 1Gbps link (each needing 100Mbps 10% of the time) — packet switching supports all 35, circuit only 10!</div>
+  <div class="q-fb fb-bad">❌ Answer: A. The key advantage of packet switching is sharing (statistical multiplexing) → more efficient use → more users. Circuit switching = dedicated = fewer users, but guaranteed QoS.</div>
+</div>
+
+<!-- F25-3 -->
+<div class="qcard" data-diff="easy" data-type="mcq" data-ans="B">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#db2777,#7c3aed)">P3</div>
+    <div class="qcard-badges"><span class="badge b-easy">Easy</span><span class="badge b-mcq">MCQ</span></div>
+    <span class="src-tag sb-f25a">🏆 Final 2025-A Q8</span>
+  </div>
+  <div class="q-text">What is the function of a router in the network core?</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>To convert analog signals to digital signals and vice versa</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>To forward packets from one router to the next based on routing algorithms</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>To provide a programming interface for applications to connect to the Internet</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>To store frequently accessed web objects locally</div>
+  </div>
+  <div class="q-fb fb-ok">✅ Routers forward packets! They look at IP destination address in each arriving datagram and forward it to the appropriate output link toward the destination.</div>
+  <div class="q-fb fb-bad">❌ Answer: B. Routers = packet forwarding devices in network core. They use routing tables (built by routing algorithms) to decide output links for each packet.</div>
+</div>
+
+<!-- F25-4 -->
+<div class="qcard" data-diff="easy" data-type="mcq" data-ans="D">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#db2777,#7c3aed)">P4</div>
+    <div class="qcard-badges"><span class="badge b-easy">Easy</span><span class="badge b-mcq">MCQ</span></div>
+    <span class="src-tag sb-f25a">🏆 Final 2025-A Q9</span>
+  </div>
+  <div class="q-text">What is a content provider network?</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>A network of servers that distribute malware</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>A network that provides secure communication channels</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>A network used by universities and research institutions</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>A private network operated by companies like Google or Netflix to deliver content directly to end users</div>
+  </div>
+  <div class="q-fb fb-ok">✅ Private CDN networks! Google, Meta, Netflix etc. run their own global fiber networks. They connect directly to access ISPs and IXPs — BYPASSING expensive Tier-1 ISP transit fees!</div>
+  <div class="q-fb fb-bad">❌ Answer: D. Content provider networks (Google, Netflix) are private global networks that bypass the Tier-1 ISP hierarchy by connecting directly to access ISPs.</div>
+</div>
+
+<!-- F25-5 IXP -->
+<div class="qcard" data-diff="med" data-type="mcq" data-ans="D">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#db2777,#7c3aed)">P5</div>
+    <div class="qcard-badges"><span class="badge b-med">Medium</span><span class="badge b-mcq">MCQ</span></div>
+    <span class="src-tag sb-f25a">🏆 Final 2025-A Q10</span>
+  </div>
+  <div class="q-text">What is an Internet Exchange Point (IXP)?</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>A type of malware that infects computers</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>A method of encrypting data transmitted over a network</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>A protocol responsible for reliable data transfer between processes</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>A physical location where multiple ISPs connect and exchange traffic directly</div>
+  </div>
+  <div class="q-fb fb-ok">✅ IXP = physical location (usually a data center) where ISPs peer directly. They exchange traffic without routing through Tier-1 ISPs — saving cost and reducing latency!</div>
+  <div class="q-fb fb-bad">❌ Answer: D. IXP = Internet Exchange Point. ISPs meet here to exchange traffic directly via "peering" without paying Tier-1 transit costs.</div>
+</div>
+
+<!-- F25-6 RFC -->
+<div class="qcard" data-diff="easy" data-type="mcq" data-ans="C">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#db2777,#7c3aed)">P6</div>
+    <div class="qcard-badges"><span class="badge b-easy">Easy</span><span class="badge b-mcq">MCQ</span></div>
+    <span class="src-tag sb-f25a">🏆 Final 2025-A Q11</span>
+  </div>
+  <div class="q-text">What is the purpose of the Request for Comments (RFC) process?</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>To establish international laws governing Internet usage</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>To create proprietary protocols for specific applications</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>To develop and document Internet standards and protocols</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>To resolve disputes between Internet service providers</div>
+  </div>
+  <div class="q-fb fb-ok">✅ RFCs document Internet standards! Published by IETF (Internet Engineering Task Force). TCP is RFC 793, HTTP is RFC 2616, etc. Anyone can read/propose RFCs — they're public!</div>
+  <div class="q-fb fb-bad">❌ Answer: C. RFC = Request for Comments. Published by IETF. These documents define official Internet protocols and standards (TCP, IP, HTTP, DNS, etc.)</div>
+</div>
+
+<!-- F25-7 FIBER -->
+<div class="qcard" data-diff="easy" data-type="mcq" data-ans="C">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#db2777,#7c3aed)">P7</div>
+    <div class="qcard-badges"><span class="badge b-easy">Easy</span><span class="badge b-mcq">MCQ</span></div>
+    <span class="src-tag sb-f25a">🏆 Final 2025-A Q2</span>
+  </div>
+  <div class="q-text">Which transmission medium offers the highest transmission speeds AND is immune to electromagnetic noise?</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>Twisted Pair</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>Coaxial Cable</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>Fiber Optic Cable</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>Radio</div>
+  </div>
+  <div class="q-fb fb-ok">✅ Fiber Optic! Speed: 10s-100s Gbps. EM immunity: uses LIGHT pulses (photons), not electrical signals → completely immune to electromagnetic interference. Also: low error rate, low signal attenuation.</div>
+  <div class="q-fb fb-bad">❌ Answer: C — Fiber Optic. Uses light, not electricity → immune to EM noise. Fastest available medium. Used for long-distance backbone links.</div>
+</div>
+
+<!-- F25-IP SPOOFING -->
+<div class="qcard" data-diff="easy" data-type="mcq" data-ans="A">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#db2777,#7c3aed)">P8</div>
+    <div class="qcard-badges"><span class="badge b-easy">Easy</span><span class="badge b-mcq">MCQ</span></div>
+    <span class="src-tag sb-f25a">🏆 Final 2025-A Q15</span>
+  </div>
+  <div class="q-text">In the context of network security, what is IP spoofing?</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>Sending a packet with a false source IP address</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>Installing malware on a host to capture sensitive information</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>Overwhelming a server with bogus traffic</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>Using a packet sniffer to capture and analyze network traffic</div>
+  </div>
+  <div class="q-fb fb-ok">✅ IP Spoofing = injecting packets with a FALSE source address. The receiver is deceived into thinking the packet came from a legitimate/trusted source. Defense: ingress filtering.</div>
+  <div class="q-fb fb-bad">❌ Answer: A. IP Spoofing = false source address. Option B = malware/keylogger. Option C = DoS. Option D = packet sniffing. Each attack is different!</div>
+</div>
+
+<!-- F25 THROUGHPUT -->
+<div class="qcard" data-diff="med" data-type="mcq" data-ans="B">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#db2777,#7c3aed)">P9</div>
+    <div class="qcard-badges"><span class="badge b-med">Medium</span><span class="badge b-mcq">MCQ</span></div>
+    <span class="src-tag sb-f25a">🏆 Final 2025-A Q25</span>
+  </div>
+  <div class="q-text">Which of the following statements is TRUE about instantaneous throughput?</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>It is measured over a longer period of time</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>It represents the rate at a specific point in time</div>
+    <div class="q-opt" onclick="pick(this,'C')"><div class="opt-ltr">C</div>It is always constant</div>
+    <div class="q-opt" onclick="pick(this,'D')"><div class="opt-ltr">D</div>It is not affected by network congestion</div>
+  </div>
+  <div class="q-fb fb-ok">✅ Instantaneous throughput = rate at a SPECIFIC POINT IN TIME. It can vary second to second depending on congestion. Average throughput = rate over a LONGER period (e.g., entire file transfer).</div>
+  <div class="q-fb fb-bad">❌ Answer: B. Instantaneous = rate RIGHT NOW at this instant. Average = rate over the entire duration. Both are affected by congestion and the bottleneck link.</div>
+</div>
+
+<!-- F25 STORE FORWARD -->
+<div class="qcard" data-diff="easy" data-type="mcq" data-ans="A">
+  <div class="qcard-top">
+    <div class="qcard-num" style="background:linear-gradient(135deg,#db2777,#7c3aed)">P10</div>
+    <div class="qcard-badges"><span class="badge b-easy">Easy</span><span class="badge b-mcq">MCQ</span></div>
+    <span class="src-tag sb-f25a">🏆 Final 2025-A Q29</span>
+  </div>
+  <div class="q-text">In store-and-forward switching, a router buffers the entire packet before forwarding it.</div>
+  <div class="q-opts">
+    <div class="q-opt" onclick="pick(this,'A')"><div class="opt-ltr">A</div>True</div>
+    <div class="q-opt" onclick="pick(this,'B')"><div class="opt-ltr">B</div>False</div>
+  </div>
+  <div class="q-fb fb-ok">✅ TRUE! Store-and-forward = entire packet must fully ARRIVE at a router before any bit is forwarded. This is why d_e2e = N × (L/R) for N links — adds one full transmission time per hop.</div>
+  <div class="q-fb fb-bad">❌ TRUE. Store-and-forward is the fundamental operating principle: buffer entire packet, THEN forward. Contrast with cut-through switching which starts forwarding before fully received.</div>
+</div>
+
+</div><!-- end container -->
+
+<script>
+let scores = {};
+let totalAnswered = 0;
+let totalCorrect = 0;
+const allCards = document.querySelectorAll('.qcard');
+
+// FILTER
+function filterAll() {
+  allCards.forEach(c => c.classList.remove('hidden'));
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.fbtn').classList.add('active');
+  updateTotalCount();
+}
+
+function filterBy(type) {
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  allCards.forEach(c => {
+    const diff = c.dataset.diff;
+    const ctype = c.dataset.type;
+    let show = false;
+    if (type === 'easy' && diff === 'easy') show = true;
+    if (type === 'med' && diff === 'med') show = true;
+    if (type === 'hard' && diff === 'hard') show = true;
+    if (type === 'mcq' && ctype === 'mcq') show = true;
+    if (type === 'tf' && ctype === 'tf') show = true;
+    if (type === 'calc' && ctype === 'calc') show = true;
+    if (type === 'diag' && ctype === 'diag') show = true;
+    if (type === 'essay' && (ctype === 'essay' || ctype === 'fill')) show = true;
+    c.classList.toggle('hidden', !show);
+  });
+  updateTotalCount();
+}
+
+function updateTotalCount() {
+  const visible = document.querySelectorAll('.qcard:not(.hidden)').length;
+  document.getElementById('total-count').textContent = visible;
+}
+
+// MCQ PICK
+function pick(el, letter) {
+  const card = el.closest('.qcard');
+  const id = [...allCards].indexOf(card);
+  if (scores[id] !== undefined) return;
+  
+  const ans = card.dataset.ans;
+  const opts = card.querySelectorAll('.q-opt');
+  opts.forEach(o => o.style.pointerEvents = 'none');
+  
+  const fbOk = card.querySelector('.fb-ok');
+  const fbBad = card.querySelector('.fb-bad');
+  
+  if (letter === ans) {
+    el.classList.add('o-correct');
+    if (fbOk) { fbOk.classList.add('show'); }
+    scores[id] = true;
+    totalCorrect++;
+  } else {
+    el.classList.add('o-wrong');
+    opts.forEach(o => {
+      if (o.querySelector('.opt-ltr').textContent === ans) o.classList.add('o-reveal');
+    });
+    if (fbBad) { fbBad.classList.add('show'); }
+    scores[id] = false;
+  }
+  totalAnswered++;
+  updateScore();
+}
+
+// TRUE/FALSE
+function pickTF(el, choice) {
+  const card = el.closest('.qcard');
+  const id = [...allCards].indexOf(card);
+  if (scores[id] !== undefined) return;
+  
+  const ans = card.dataset.ans; // 'T' or 'F'
+  const opts = card.querySelectorAll('.tf-opt');
+  opts.forEach(o => o.style.pointerEvents = 'none');
+  
+  const fbOk = card.querySelector('.fb-ok');
+  const fbBad = card.querySelector('.fb-bad');
+  
+  if (choice === ans) {
+    el.classList.add('selected-ok');
+    if (fbOk) fbOk.classList.add('show');
+    scores[id] = true;
+    totalCorrect++;
+  } else {
+    el.classList.add('selected-bad');
+    if (fbBad) fbBad.classList.add('show');
+    scores[id] = false;
+  }
+  totalAnswered++;
+  updateScore();
+}
+
+// SCORE UPDATE
+function updateScore() {
+  document.getElementById('sc-num').textContent = totalCorrect + ' / ' + totalAnswered;
+  document.getElementById('correct-count').textContent = totalCorrect;
+  document.getElementById('answered-count').textContent = totalAnswered;
+  const pct = totalAnswered > 0 ? (totalCorrect / totalAnswered * 100) : 0;
+  document.getElementById('sc-fill').style.width = pct + '%';
+}
+
+// RESET
+function resetAll() {
+  scores = {}; totalAnswered = 0; totalCorrect = 0;
+  document.querySelectorAll('.q-opt').forEach(o => {
+    o.className = 'q-opt';
+    o.style.pointerEvents = '';
+  });
+  document.querySelectorAll('.tf-opt').forEach(o => {
+    o.className = o.textContent.includes('True') ? 'tf-opt tf-t' : 'tf-opt tf-f';
+    o.style.pointerEvents = '';
+  });
+  document.querySelectorAll('.q-fb').forEach(f => f.classList.remove('show'));
+  updateScore();
+}
+
+// Init
+updateTotalCount();
+</script>
+</body>
+</html>
